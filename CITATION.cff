@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you cite this work, please use the following metadata."
+title: "Perimeter bounds for circumscribed polygons with four or more sides"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Jinhan
+    orcid: "https://orcid.org/0009-0001-0724-3481"
+version: 1.0.0
+date-released: 2026-12-10
+repository-code: "https://github.com/yong-yuan-de-e/popov-theorem-1"
+preferred-citation:
+  type: preprint
+  title: "Perimeter bounds for circumscribed polygons with four or more sides"
+  authors:
+    - family-names: Chen
+      given-names: Jinhan
+      orcid: "https://orcid.org/0009-0001-0724-3481"
+  year: 2026
+  version: 1.0.0
+  url: "https://github.com/yong-yuan-de-e/popov-theorem-1/releases/tag/v1.0.0"

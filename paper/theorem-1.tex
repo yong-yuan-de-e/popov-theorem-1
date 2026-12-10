@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Perimeter bounds for circumscribed polygons with four or more sides}
+\author{Jinhan Chen\\\small ORCID: \href{https://orcid.org/0009-0001-0724-3481}{0009-0001-0724-3481}}
+\hypersetup{pdfauthor={Jinhan Chen},pdftitle={Perimeter bounds for circumscribed polygons with four or more sides}}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer $n\ge4$, we give an explicit strict improvement of
+Popov's perimeter bound for the Euclidean Hausdorff error of
+circumscribed approximation by convex polygons with at most $n$ sides.
+The proof combines a lower bound on the perimeter of an inscribed
+contact polygon with two outer competitors and a perimeter-deficit
+inequality. It applies to all compact convex sets with nonempty
+interior in the plane, including sets with straight boundary segments
+or corners.
+\end{abstract}
+
+\section{Statements and related work}
+Let $K\subset\R^2$ be compact and convex with nonempty interior, let $L=L(K)$
+be its perimeter, and let $E_n(K)$ be the minimum Euclidean Hausdorff error
+among convex polygons $Q\supset K$ with at most $n$ sides. We use $\D$ for the
+closed unit disk. For a compact convex set $C$, write
+$h_C(u)=\max_{x\in C}\langle x,u\rangle$ and abbreviate
+$h_C(\theta)=h_C(u_\theta)$ for $u_\theta=(\cos\theta,\sin\theta)$.
+Angles are in radians unless marked in degrees.
+The inclusion $Q\subset K+r\D$ is equivalent to $d_H(K,Q)\le r$ for an
+enclosure. The minimum is attained. Take vertex tuples of a minimizing
+sequence, repeating vertices to make tuples of size $n$. The tuples lie in
+a fixed compact parallel body. The convex hull of a limiting tuple
+still contains $K$, hence has interior, and its error is the limit.
+
+Popov's bound is $E_n(K)\le L\tan(\pi/n)/(2n)$, as attributed to
+\cite{Popov} in \cite[\S1]{BG}. The fixed-$n$ optimum is
+recorded in \cite[\S11.5, Problem 4]{BMP}. Bhowmick and Gottwald distinguish
+free placement, inscribed approximation and circumscribed approximation.
+Their circumscribed improvement concerns triangles, and \S9 asks about
+an explicit improvement for $n\ge4$. We use their balanced outer
+polygon theorem, \S8, Proposition~2, for the general-$n$ proof. It applies
+to a plane convex body with positive optimal outer error, with $n\ge3$
+under the convention of their \S1. The perimeter-deficit estimate is
+their \S3, Lemma~2. \cite{BG}
+The sectional argument also appears in \cite[Theorem~1.1]{CGLP}.
+
+\begin{theorem}\label{thm:general}
+For every $n\ge4$, set $A_n=2n\cot(\pi/n)$ and
+\[
+\Phi(t)=t/2+\sqrt{t^2/4+4/(t+2)^2}.
+\]
+For every $K$ as above, $E_n(K)\le L/\Phi(A_n)<L\tan(\pi/n)/(2n)$.
+In particular $E_4(K)\le 5L/(20+\sqrt{401})$.
+\end{theorem}
+
+\section{Two outer competitors}
+\begin{lemma}\label{lem:comparison}
+Let $B\subset K$ be a convex polygon with nonempty interior and at most $n$
+sides, where $n\ge4$. Put $e=E_n(K)$, $d=d_H(B,K)$ and $\ell=L(B)$.
+Then
+\begin{equation}\label{eq:comparison}
+ e^2\le (\ell+2e)d.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\alpha_{\min}$ be the smallest interior angle of $B$ and put
+$q=\sin(\alpha_{\min}/2)$. First we show $e\le d/q$.
+Take the polygon $Q$ defined by the inequalities
+$\langle u_i,x\rangle\le h_K(u_i)$, where the $u_i$ are the outer unit
+normals of the sides of $B$. It contains $K$ and is bounded, since its
+defining normals are those of a bounded polygon. Also
+$h_K(u_i)\le h_B(u_i)+d$.
+
+Given a unit direction $u$, choose a vertex $v$ of $B$ where $u$ supports
+$B$. Write $u=\lambda u_i+\mu u_j$ with $\lambda,\mu\ge0$, using the
+two side normals at $v$. If $\alpha_v$ is the angle at $v$, their smaller
+angle is $\pi-\alpha_v$. Taking scalar products with its unit bisector
+gives $(\lambda+\mu)\sin(\alpha_v/2)\le1$. For each $x\in Q$ it follows that
+\[
+ \langle u,x-v\rangle\le(\lambda+\mu)d\le d/q.
+\]
+Thus $Q\subset B+(d/q)\D$, where $\D$ is the closed unit disk. This proves
+the first bound because $B\subset K\subset Q$.
+
+For the second competitor, take the bisector of an angle $\alpha_{\min}$
+at a vertex $v$ of $B$ as the horizontal axis. Each $x\in B$ lies in that
+angle and has $|x-v|\le\diam(B)$, so its vertical coordinate relative to
+$v$ has absolute value at most $\diam(B)q$. Since $K\subset B+d\D$, its vertical
+width $w$ satisfies
+\[
+ w\le 2\diam(B)q+2d\le \ell q+2d.
+\]
+The last inequality uses the two boundary paths joining diameter endpoints
+of $B$, each of length at least $\diam(B)$. Take the axis-parallel bounding
+rectangle of $K$. Every point of the rectangle shares its horizontal
+coordinate with some point of $K$, since the horizontal projection of
+$K$ is an interval. Their distance is at most $w$. The rectangle has four
+sides, so $e\le w$. Combining $e q\le d$ with $e\le\ell q+2d$ gives
+\eqref{eq:comparison}.
+\end{proof}
+
+\section{The contact polygon and the perimeter deficit}
+\begin{lemma}\label{lem:chords}
+If $e=E_n(K)>0$, there is an inscribed convex $n$-gon $B$ with
+$L(B)\ge 2n\cot(\pi/n)e$.
+\end{lemma}
+\begin{proof}
+Apply Bhowmick and Gottwald's balanced outer polygon theorem
+\cite[\S8, Proposition~2]{BG}. Here $K$ is a plane convex body,
+$n\ge4$ is in its range $n\ge3$, and $e>0$.
+Their outer error $\mathcal O_n(K)$ equals our $E_n(K)$.
+The proposition gives an optimal polygon $P$ with exactly $n$ vertices,
+all at distance $e$ from $K$, and with every side supporting $K$.
+
+For the application of their free alternation theorem, put
+$s=e/2$ and $K_s=K+s\D$. The support function inequalities for an
+optimal enclosure give free error at most $s$ for $K_s$. A free error
+strictly below $s$ would give a polygon with $h_P>h_K$ and
+$h_P-h_K<e$ in all directions, contradicting outer optimality.
+Hence the free error for $K_s$ equals $s>0$, so $K_s$ does not belong
+to the class of hulls of at most $n$ points. This is the nondegeneracy
+hypothesis of \cite[\S2, Proposition~1]{BG}. Its balanced contacts for
+$K_s$ give the asserted supports and distances for $K$ upon subtracting
+$s$ from the support heights and using
+$\dist(x,K_s)=\max(\dist(x,K)-s,0)$.
+
+Choose one contact with $K$ on each side of $P$.
+Since $e>0$, each contact lies in the relative interior of its side. The
+side's supporting line exposes that contact among all selected points.
+Their convex hull $B$ therefore has $n$ vertices in the same cyclic order.
+
+Here is a bisector proof of the contact-chord estimate of
+\cite[\S8, equation~(26)]{BG}. At a vertex $t$ of $P$, write $x,y$ for
+the distances to the two adjacent side contacts, $s$ for the length of
+their chord, and $I$ for the interior angle of $P$ at $t$. The angle
+bisector meets the chord at a point $m\in K$. By the bisector theorem
+and projection onto the bisector,
+\[
+ e\le |t-m|=\frac{2xy}{x+y}\cos(I/2)\le\sqrt{xy}\cos(I/2).
+\]
+The cosine rule gives $s^2=(x-y)^2+4xy\sin^2(I/2)$, hence
+$s\ge 2e\tan(I/2)=2e\cot(\gamma/2)$, with $\gamma=\pi-I$.
+The exterior angles $\gamma$ sum to $2\pi$.
+Summing the chord lengths and applying Jensen's inequality to $\cot$ on
+$(0,\pi/2)$ proves the claim.
+\end{proof}
+
+For completeness, we give the form of the perimeter deficit estimate used
+below \cite[\S3, Lemma~2, equation~(13)]{BG}.
+The proof cuts off the cap beyond a support line,
+as in the sectional estimate of Carozza et al.\ \cite{CGLP}.
+
+\begin{lemma}\label{lem:deficit}
+If $B\subset K$ are plane convex bodies, $\ell=L(B)$ and $d=d_H(K,B)$,
+then
+\[
+ L(K)\ge \frac{\ell}{2}+\sqrt{\frac{\ell^2}{4}+4d^2}.
+\]
+\end{lemma}
+\begin{proof}
+For $d=0$ the claim is immediate. Otherwise choose $p\in K$ at distance
+$d$ from $B$, and let $z$ be its nearest point in $B$. The line through
+$z$ perpendicular to $p-z$ supports $B$. Moreover $p\in\partial K$,
+since moving farther along the ray $zp$ increases the distance from $B$.
+Cut $K$ along that line and retain the part $K_0$ on the side containing
+$B$. Write $b$ for the length of the cut and $s=L(K_0)$. Its endpoints,
+joined to $p$, give a broken line of length at least $\sqrt{b^2+4d^2}$,
+as one sees by reflecting one endpoint in the line through $p$ parallel
+to the cut and applying the triangle inequality. The removed boundary arc passes
+through $p$ and is at least this long. Thus
+\[
+ L(K)\ge s+\sqrt{b^2+4d^2}-b
+       \ge \frac{s}{2}+\sqrt{\frac{s^2}{4}+4d^2}.
+\]
+Indeed $b\le s/2$, and $r\mapsto\sqrt{r^2+4d^2}-r$ decreases.
+Perimeter monotonicity gives $s\ge\ell$, which proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+The case $e=E_n(K)=0$ follows from attainment. For $e>0$, take $B$
+from Lemma~\ref{lem:chords} and set $t=L(B)/e$. By
+Lemma~\ref{lem:comparison},
+\[
+ t\ge A_n,\qquad \frac{d_H(K,B)}{e}\ge \frac{1}{t+2}.
+\]
+Lemma~\ref{lem:deficit} now yields $L(K)/e\ge\Phi(t)$.
+For $t\ge8$ the derivative of the
+radicand in $\Phi$ is $t/2-8/(t+2)^3>0$. Since $A_n\ge8$ for $n\ge4$,
+we obtain $L(K)/e\ge\Phi(A_n)>A_n$. At $n=4$ the denominator is
+$\Phi(8)=4+\sqrt{401}/5$, as claimed.
+\end{proof}
+
+The quadrilateral coefficient is approximately $0.1249219725$. The estimate
+leaves open the value of the sharp coefficient and the conjectured
+extremality of the regular pentagon.
+\clearpage
+\section{Lean formalization}
+The Lean statements in \path{OuterPolygon.lean} are
+\begin{itemize}
+\item \path{OuterPolygon.circumscribed_polygon}
+\item \path{OuterPolygon.strict_coefficient}
+\end{itemize}
+The formalization models the plane by $\mathbb C$, defines perimeter
+using Cauchy's width integral, and represents polygons as bounded
+intersections of closed halfplanes, allowing repeated constraints.
+
+The formal proof uses a prescribed-error mesh. Completing a full turn
+either gives an outer polygon or produces an inscribed contact hull
+with perimeter strictly larger than $A_n r$. At $r=L/\Phi(A_n)$, the
+comparison and perimeter-deficit inequalities exclude the latter case.
+The repository includes the Lean 4.19.0 source dependencies and the audit
+entry point \path{Audit.lean}. See the repository README for reproduction
+commands.
+
+\paragraph{AI disclosure.}
+OpenAI Codex assisted with proof development, formalization and drafting.
+The author takes mathematical responsibility for the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{BG} K. Bhowmick and K. K. Gottwald,
+\emph{Improved perimeter bounds for Hausdorff approximation by convex
+polygons}, preprint, 20 November 2026.
+\href{https://arxiv.org/abs/2611.27403v1}{arXiv:2611.27403v1}.
+\bibitem{BMP} P. Brass, W. O. J. Moser and J. Pach,
+\emph{Research Problems in Discrete Geometry}, Springer, New York, 2005.
+\href{https://doi.org/10.1007/0-387-29929-7}{DOI: 10.1007/0-387-29929-7}.
+\bibitem{CGLP} M. Carozza, F. Giannetti, F. Leonetti and A. Passarelli
+di Napoli, A sharp quantitative estimate for the perimeters of convex sets
+in the plane, \emph{J. Convex Anal.} \textbf{22} (2015), 853--858.
+\href{https://journalofconvexanalysis.com/articles/jca22043/}{Journal record}.
+\bibitem{Popov} V. A. Popov, Approximation of convex sets (in Bulgarian),
+\emph{Bull. Inst. Math. Acad. Bulgare Sci.} \textbf{11} (1970), 67--80.
+\end{thebibliography}
+\end{document}

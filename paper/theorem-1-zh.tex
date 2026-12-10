@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]{lmroman10-regular.otf}
+\setmonofont{lmmono10-regular.otf}
+\IfFileExists{simsun.ttc}{%
+  \setCJKmainfont[BoldFont=simhei.ttf,ItalicFont=simkai.ttf]{simsun.ttc}%
+  \setCJKmonofont{simsun.ttc}%
+}{%
+  \IfFontExistsTF{FandolSong-Regular}{%
+    \setCJKmainfont[BoldFont=FandolHei-Regular,ItalicFont=FandolKai-Regular]{FandolSong-Regular}%
+    \setCJKmonofont{FandolSong-Regular}%
+  }{%
+    \setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}%
+    \setCJKmonofont{SimSun}%
+  }%
+}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\title{四边及以上外接多边形的周长误差界}
+\author{陈锦翰\\\small ORCID: \href{https://orcid.org/0009-0001-0724-3481}{0009-0001-0724-3481}}
+\hypersetup{pdfauthor={陈锦翰},pdftitle={四边及以上外接多边形的周长误差界}}
+\date{2026 年 12 月 10 日}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+对每个整数 $n\ge4$，本文给出欧氏 Hausdorff 距离下用至多 $n$ 边凸多边形外接逼近的显式周长界，严格改进 Popov 的经典上界。
+证明结合内接接触多边形的周长下界、两个外接构造与周长亏损不等式。
+结果适用于任意有非空内部的平面紧凸集，允许边界含直线段和角点。
+\end{abstract}
+
+\section{主要结果与相关工作}
+
+设 $K\subset\R^2$ 是有非空内部的紧凸集，周长为 $L=L(K)$。
+记 $E_n(K)$ 为所有包含 $K$、至多 $n$ 边的凸多边形 $Q$ 中，欧氏 Hausdorff 误差的最小值。
+以 $\D$ 表示闭单位圆盘。对紧凸集 $C$，记
+$h_C(u)=\max_{x\in C}\langle x,u\rangle$。
+当 $u_\theta=(\cos\theta,\sin\theta)$ 时，简写
+$h_C(\theta)=h_C(u_\theta)$。除标有度数的情形外，角度均以弧度计。
+对包含 $K$ 的 $Q$，$d_H(K,Q)\le r$ 等价于 $Q\subset K+r\D$。
+最小值可达。取一列逼近下确界的外包，必要时重复其顶点，得到一列 $n$ 元组。
+这些元组位于 $K$ 的同一个紧平行体内，故可取收敛子列。
+极限元组的凸包仍包含 $K$，因而有内点，并实现误差的极限值。
+
+Popov 的上界为 $E_n(K)\le L\tan(\pi/n)/(2n)$，
+见文献 \cite[\S1]{BG} 对原文献 \cite{Popov} 的引述。
+固定 $n$ 时的最佳常数问题见 \cite[\S11.5，问题 4]{BMP}。
+Bhowmick 与 Gottwald 区分自由、内接和外接三类逼近。他们在外接情形改进了三角形的界，
+并在第 9 节询问能否对每个 $n\ge4$ 给出显式严格改进。
+本文在一般 $n$ 的纸面证明中使用其第 8 节命题 2。
+依其第 1 节约定，该命题适用于 $n\ge3$、外接最优误差为正的平面凸体。
+周长亏损估计出自同一文献第 3 节引理 2。 \cite{BG}
+相关的截面方法见 \cite[定理 1.1]{CGLP}。
+
+\begin{theorem}\label{thm:general}
+对每个整数 $n\ge4$，设 $A_n=2n\cot(\pi/n)$，并令
+\[
+ \Phi(t)=t/2+\sqrt{t^2/4+4/(t+2)^2}.
+\]
+上述每个 $K$ 均满足 $E_n(K)\le L/\Phi(A_n)<L\tan(\pi/n)/(2n)$。
+\par\noindent
+特别地，$E_4(K)\le 5L/(20+\sqrt{401})$。
+\end{theorem}
+
+\section{两个外接构造}
+
+\begin{lemma}\label{lem:comparison}
+设 $B\subset K$ 是有内点、至多 $n$ 边的凸多边形，其中 $n\ge4$。
+令 $e=E_n(K)$、$d=d_H(B,K)$、$\ell=L(B)$。则
+\begin{equation}\label{eq:comparison}
+ e^2\le(\ell+2e)d.
+\end{equation}
+\end{lemma}
+\begin{proof}
+设 $\alpha_{\min}$ 是 $B$ 的最小内角，令 $q=\sin(\alpha_{\min}/2)$。
+先证 $e\le d/q$。沿 $B$ 各边外单位法向 $u_i$ 取 $K$ 的支撑半平面
+$\langle u_i,x\rangle\le h_K(u_i)$，其交 $Q$ 含 $K$，且因这些法向来自有界多边形而有界。
+同时 $h_K(u_i)\le h_B(u_i)+d$。
+
+任取单位方向 $u$，选 $B$ 的一个顶点 $v$ 使 $u$ 在该处支撑 $B$。
+由 $v$ 的两条邻边单位外法向可写 $u=\lambda u_i+\mu u_j$，其中 $\lambda,\mu\ge0$。
+若 $v$ 的内角为 $\alpha_v$，两法向的较小夹角为 $\pi-\alpha_v$。
+与该夹角的单位平分向量作内积，得 $(\lambda+\mu)\sin(\alpha_v/2)\le1$。
+对任意 $x\in Q$ 即有
+\[
+ \langle u,x-v\rangle\le(\lambda+\mu)d\le d/q.
+\]
+于是 $Q\subset B+(d/q)\D$。由 $B\subset K\subset Q$ 得到所需第一界。
+
+第二个构造取最小内角 $\alpha_{\min}$ 的平分线为横轴。
+每个 $x\in B$ 均在该角内，且 $|x-v|\le\diam(B)$，
+故其纵坐标相对 $v$ 的绝对值至多 $\diam(B)q$。
+由于 $K\subset B+d\D$，$K$ 的纵向宽度 $w$ 满足
+\[
+ w\le2\diam(B)q+2d\le\ell q+2d.
+\]
+最后一步用到连接 $B$ 的两个直径端点的两条边界路径，其长度各至少为 $\diam(B)$。
+取 $K$ 的轴平行外接矩形。矩形中任一点的横坐标也是 $K$ 某点的横坐标，
+因为 $K$ 的横向投影为区间。这两点相距至多 $w$，所以 $e\le w$。
+结合 $eq\le d$ 和 $e\le\ell q+2d$ 即得 \eqref{eq:comparison}。
+\end{proof}
+
+\section{接触多边形与周长亏损}
+
+\begin{lemma}\label{lem:chords}
+若 $e=E_n(K)>0$，则存在内接凸 $n$ 边形 $B$，满足 $L(B)\ge2n\cot(\pi/n)e$。
+\end{lemma}
+\begin{proof}
+应用 Bhowmick 与 Gottwald 的平衡最优外包定理 \cite[\S8，命题 2]{BG}。
+本文的 $K$ 是平面凸体，$n\ge4$ 落在原定理采用的 $n\ge3$ 范围内，且 $e>0$。
+原文的外接误差 $\mathcal O_n(K)$ 等于本文的 $E_n(K)$。
+该命题给出一个恰有 $n$ 个顶点的最优多边形 $P$，
+每条边都支撑 $K$，每个顶点到 $K$ 的距离都等于 $e$。
+
+核对该命题调用自由逼近交替定理的条件如下。
+令 $s=e/2$、$K_s=K+s\D$。
+由最优外包的支撑函数不等式，$K_s$ 的自由逼近误差至多为 $s$。
+若自由误差严格小于 $s$，相应多边形的支撑函数将满足 $h_P>h_K$ 且 $h_P-h_K<e$，
+与外接最优性矛盾。
+因此 $K_s$ 的自由误差为 $s>0$，它不属于至多 $n$ 个点的凸包类，
+满足 \cite[\S2，命题 1]{BG} 的非退化条件。
+应用其中的平衡接触结论，将 $K_s$ 的支撑值减去 $s$，并用
+$\dist(x,K_s)=\max(\dist(x,K)-s,0)$，
+即得到这里需要的支撑线与顶点距离。
+
+在 $P$ 的每条边上选取一个与 $K$ 的接触点。
+因 $e>0$，接触点处于边的相对内部。每个接触点都能由其边所在支撑线
+在所有选取点中单独暴露。故这些点的凸包 $B$ 具有同一循环顺序的 $n$ 个顶点。
+
+下面用角平分线导出文献 \cite[\S8，式 (26)]{BG} 的接触弦估计。
+在 $P$ 的一个顶点 $t$，令 $x,y$ 为到两条邻边上接触点的距离，
+$s$ 为接触弦长，$I$ 为 $P$ 的该处内角。角平分线与弦交于 $m\in K$。
+角平分线定理与沿平分线的投影给出
+\[
+ e\le |t-m|=\frac{2xy}{x+y}\cos(I/2)\le\sqrt{xy}\cos(I/2).
+\]
+余弦定理给出 $s^2=(x-y)^2+4xy\sin^2(I/2)$，
+故 $s\ge2e\tan(I/2)=2e\cot(\gamma/2)$，其中 $\gamma=\pi-I$。
+外角总和为 $2\pi$。对所有弦求和，并在 $(0,\pi/2)$ 上对余切应用 Jensen 不等式，
+即得所述周长下界。
+\end{proof}
+
+下面给出所用周长亏损估计的一个证明，
+结论对应 \cite[\S3，引理 2，式 (13)]{BG}。
+证明采用支撑线外的切帽，沿用 \cite{CGLP} 的截面方法。
+
+\begin{lemma}\label{lem:deficit}
+设 $B\subset K$ 均为平面凸体，$\ell=L(B)$、$d=d_H(K,B)$。则
+\[
+ L(K)\ge\frac{\ell}{2}+\sqrt{\frac{\ell^2}{4}+4d^2}.
+\]
+\end{lemma}
+\begin{proof}
+$d=0$ 时直接成立。否则取 $p\in K$ 使其到 $B$ 的距离为 $d$，并记 $z$ 为最近点。
+过 $z$ 作垂直于 $p-z$ 的直线，此线支撑 $B$。
+沿射线 $zp$ 越过 $p$ 会进一步增大到 $B$ 的距离，故 $p\in\partial K$。
+沿此线切开 $K$，保留包含 $B$ 的一侧 $K_0$。
+记截弦长度为 $b$、$K_0$ 的周长为 $s$。
+将一端点关于过 $p$ 且平行于截弦的直线反射，再用三角不等式，
+得两端点经 $p$ 的折线长至少为 $\sqrt{b^2+4d^2}$。
+原边界上被切掉的弧经过 $p$，长度也至少为该值。因此
+\[
+ L(K)\ge s+\sqrt{b^2+4d^2}-b
+       \ge \frac{s}{2}+\sqrt{\frac{s^2}{4}+4d^2}.
+\]
+这里 $b\le s/2$，且 $r\mapsto\sqrt{r^2+4d^2}-r$ 递减。
+由周长单调性 $s\ge\ell$，结论成立。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:general} 的证明]
+$e=E_n(K)=0$ 时由最小值可达即得结论。
+若 $e>0$，取引理~\ref{lem:chords} 中的 $B$，令 $t=L(B)/e$。
+由引理~\ref{lem:comparison} 得
+\[
+ t\ge A_n,\qquad \frac{d_H(K,B)}{e}\ge\frac{1}{t+2}.
+\]
+引理~\ref{lem:deficit} 给出 $L(K)/e\ge\Phi(t)$。
+当 $t\ge8$ 时，$\Phi$ 的根号内表达式的导数
+$t/2-8/(t+2)^3>0$。
+由于 $n\ge4$ 时 $A_n\ge8$，故 $L(K)/e\ge\Phi(A_n)>A_n$。
+$n=4$ 时，分母为 $\Phi(8)=4+\sqrt{401}/5$，得到所述系数。
+\end{proof}
+
+四边形系数约为 $0.1249219725$。普适锐系数及正五边形的极值性仍是开放问题。
+
+\section{Lean 形式化}
+对应的 Lean 声明为 \path{OuterPolygon.lean} 中的
+\path{OuterPolygon.circumscribed_polygon} 和
+\path{OuterPolygon.strict_coefficient}。
+形式化以复数平面 $\mathbb C$ 为模型，用 Cauchy 宽度积分定义周长，
+并将凸多边形表示为有界闭半平面交，允许重复约束。
+
+形式化证明使用指定误差的支撑方向网格。推进至完整一周时，要么得到外接多边形，
+要么得到周长严格大于 $A_n r$ 的内接接触凸包。在 $r=L/\Phi(A_n)$ 时，
+比较不等式和周长亏损不等式排除后一情形。
+仓库附有 Lean 4.19.0 的源码依赖及审计入口 \path{Audit.lean}。
+复现命令见仓库说明。
+
+\paragraph{AI 使用说明。}
+OpenAI Codex 协助推导、形式化和写作。作者对所述定理承担数学责任。
+
+\begin{thebibliography}{9}
+\bibitem{BG} K. Bhowmick and K. K. Gottwald,
+\emph{Improved perimeter bounds for Hausdorff approximation by convex
+polygons}, preprint, 20 November 2026.
+\href{https://arxiv.org/abs/2611.27403v1}{arXiv:2611.27403v1}.
+\bibitem{BMP} P. Brass, W. O. J. Moser and J. Pach,
+\emph{Research Problems in Discrete Geometry}, Springer, New York, 2005.
+\href{https://doi.org/10.1007/0-387-29929-7}{DOI: 10.1007/0-387-29929-7}.
+\bibitem{CGLP} M. Carozza, F. Giannetti, F. Leonetti and A. Passarelli
+di Napoli, A sharp quantitative estimate for the perimeters of convex sets
+in the plane, \emph{J. Convex Anal.} \textbf{22} (2015), 853--858.
+\href{https://journalofconvexanalysis.com/articles/jca22043/}{期刊页面}。
+\bibitem{Popov} V. A. Popov, Approximation of convex sets (in Bulgarian),
+\emph{Bull. Inst. Math. Acad. Bulgare Sci.} \textbf{11} (1970), 67--80.
+\end{thebibliography}
+\end{document}
